@@ -1,5 +1,5 @@
+
 import 'package:flutter/material.dart';
-import '../constants.dart';
 
 class NewsFeedCard extends StatelessWidget {
   final String userName;
@@ -50,7 +50,7 @@ class NewsFeedCard extends StatelessWidget {
                       Text(
                         date,
                         style: const TextStyle(
-                          color: AppColors.grey,
+                          color: Colors.grey,
                           fontSize: 12,
                         ),
                       ),
@@ -71,6 +71,14 @@ class NewsFeedCard extends StatelessWidget {
                   width: double.infinity,
                   height: 250,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const SizedBox(
+                      height: 150,
+                      child: Center(
+                        child: Icon(Icons.image_not_supported),
+                      ),
+                    );
+                  },
                 ),
               ),
             ],
@@ -79,7 +87,7 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.thumb_up,
-                  color: AppColors.primary,
+                  color: Colors.blue,
                   size: 18,
                 ),
                 const SizedBox(width: 6),
@@ -111,12 +119,12 @@ class NewsFeedCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.background,
+                color: const Color(0xFFF0F2F5),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: const Text(
                 'Write a comment...',
-                style: TextStyle(color: AppColors.grey),
+                style: TextStyle(color: Colors.grey),
               ),
             ),
           ],

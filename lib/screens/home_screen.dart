@@ -1,5 +1,8 @@
+
 import 'package:flutter/material.dart';
 import 'newsfeed_screen.dart';
+import 'profile_screen.dart';
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -9,65 +12,43 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int selectedIndex = 0;
+  int _selectedIndex = 0;
+
+  final List<Widget> _screens = const [
+    NewsFeedScreen(),
+    ProfileScreen(),
+    NotificationScreen(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF0F2F5),
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        title: const Text(
-          'facebook',
-          style: TextStyle(
-            color: Color(0xFF1877F2),
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.search, color: Colors.black),
-          ),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.message, color: Colors.black),
-          ),
-        ],
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: _screens,
       ),
-      body: const NewsFeedScreen(),
       bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
-        currentIndex: selectedIndex,
-        selectedItemColor: const Color(0xFF1877F2),
-        unselectedItemColor: Colors.grey,
+        currentIndex: _selectedIndex,
         onTap: (index) {
           setState(() {
-            selectedIndex = index;
+            _selectedIndex = index;
           });
         },
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: const Color(0xFF1877F2),
+        unselectedItemColor: Colors.grey,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: 'Friends',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.ondemand_video),
-            label: 'Video',
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.menu),
-            label: 'Menu',
           ),
         ],
       ),

@@ -1,17 +1,26 @@
-# tamayo_mobprogay2627
 
-A new Flutter project.
+# Lab Activity 3A - Layout Widgets
 
-## Getting Started
+## How were widgets integrated into another screen?
+Reusable widgets such as PostCard and CustomButton were created
+and imported into other screens. This made the app easier to
+organize and maintain.
 
-This project is a starting point for a Flutter application.
+## Challenges and Solutions
+One challenge was organizing the profile screen and making its
+tabs work correctly. This was solved using Flutter layout widgets,
+DefaultTabController, and TabBarView.
 
-A few resources to get you started if this is your first Flutter project:
+Another challenge was handling images. Asset images, network
+images, and fallback icons were used to handle missing or
+unavailable images.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Features
+- Profile screen
+- Customizable profile name
+- Followers and following counts
+- Posts, About, and Photos tabs
+- GridView for photos
+- Reusable post card
+- Notifications screen
+- Image fallback support

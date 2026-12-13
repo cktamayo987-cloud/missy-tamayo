@@ -1,23 +1,46 @@
+
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'screens/home_screen.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const MissyTamayoApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MissyTamayoApp extends StatelessWidget {
+  const MissyTamayoApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Facebook',
-      theme: ThemeData(
-        primaryColor: const Color(0xFF1877F2),
-        scaffoldBackgroundColor: const Color(0xFFF0F2F5),
-      ),
-      home: const HomeScreen(),
+    return ScreenUtilInit(
+      designSize: const Size(412, 915),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Missy Tamayo',
+          theme: ThemeData(
+            useMaterial3: true,
+            scaffoldBackgroundColor: const Color(0xFFF0F2F5),
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFF1877F2),
+            ),
+          ),
+          home: const HomeScreen(),
+          builder: (context, child) {
+            return ColoredBox(
+              color: const Color(0xFFE4E6EB),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 412),
+                  child: child ?? const SizedBox.shrink(),
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }
