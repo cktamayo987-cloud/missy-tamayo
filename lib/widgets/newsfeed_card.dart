@@ -1,40 +1,40 @@
 import 'package:flutter/material.dart';
+import '../constants.dart';
 
 class NewsFeedCard extends StatelessWidget {
-  final String name;
-  final String time;
-  final String message;
-  final String likes;
-  final String comments;
-  final String imageUrl;
-  final String profileUrl;
+  final String userName;
+  final String postContent;
+  final int numOfLikes;
+  final String date;
+  final bool hasImage;
+  final String? imageAsset;
 
   const NewsFeedCard({
     super.key,
-    required this.name,
-    required this.time,
-    required this.message,
-    required this.likes,
-    required this.comments,
-    required this.imageUrl,
-    required this.profileUrl,
+    required this.userName,
+    required this.postContent,
+    required this.numOfLikes,
+    required this.date,
+    this.hasImage = false,
+    this.imageAsset,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Card(
+      margin: const EdgeInsets.all(8),
+      elevation: 1,
       color: Colors.white,
-      margin: const EdgeInsets.only(bottom: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundImage: AssetImage(profileUrl),
+                const CircleAvatar(
+                  backgroundImage:
+                      AssetImage('assets/images/profile.jpg'),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -42,87 +42,84 @@ class NewsFeedCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        name,
+                        userName,
                         style: const TextStyle(
-                          fontSize: 14,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF050505),
                         ),
                       ),
                       Text(
-                        time,
+                        date,
                         style: const TextStyle(
+                          color: AppColors.grey,
                           fontSize: 12,
-                          color: Color(0xFF65676B),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const Icon(Icons.more_horiz, color: Colors.grey),
+                const Icon(Icons.more_horiz),
               ],
             ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-            child: Text(
-              message,
-              style: const TextStyle(fontSize: 14),
-            ),
-          ),
-
-          Image.asset(
-            imageUrl,
-            width: double.infinity,
-            fit: BoxFit.fitWidth,
-          ),
-
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            const SizedBox(height: 12),
+            Text(postContent),
+            if (hasImage && imageAsset != null) ...[
+              const SizedBox(height: 12),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset(
+                  imageAsset!,
+                  width: double.infinity,
+                  height: 250,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Row(
               children: [
-                Text('👍 $likes',
-                    style: const TextStyle(fontSize: 12)),
-                Text('$comments comments',
-                    style: const TextStyle(fontSize: 12)),
+                const Icon(
+                  Icons.thumb_up,
+                  color: AppColors.primary,
+                  size: 18,
+                ),
+                const SizedBox(width: 6),
+                Text('$numOfLikes likes'),
               ],
             ),
-          ),
-
-          const Divider(height: 1),
-
-          SizedBox(
-            height: 44,
-            child: Row(
+            const Divider(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _button(Icons.thumb_up_alt_outlined, 'Like'),
-                _button(Icons.comment_outlined, 'Comment'),
-                _button(Icons.share_outlined, 'Share'),
+                TextButton.icon(
+                  onPressed: () {},
+                  icon: const Icon(Icons.thumb_up_outlined),
+                  label: const Text('Like'),
+                ),
+                TextButton.icon(
+                  onPressed: () {},
+                  icon: const Icon(Icons.comment_outlined),
+                  label: const Text('Comment'),
+                ),
+                TextButton.icon(
+                  onPressed: () {},
+                  icon: const Icon(Icons.share_outlined),
+                  label: const Text('Share'),
+                ),
               ],
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _button(IconData icon, String label) {
-    return Expanded(
-      child: TextButton.icon(
-        onPressed: () {},
-        icon: Icon(
-          icon,
-          size: 17,
-          color: const Color(0xFF65676B),
-        ),
-        label: Text(
-          label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Color(0xFF65676B),
-          ),
+            const Divider(),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppColors.background,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Text(
+                'Write a comment...',
+                style: TextStyle(color: AppColors.grey),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -11,82 +11,57 @@ class NewsFeedScreen extends StatelessWidget {
       color: AppColors.background,
       child: ListView(
         children: [
-          // Create Post
           Card(
-            margin: EdgeInsets.all(8),
-            child: Padding(
+            margin: const EdgeInsets.all(8),
+            child: const Padding(
               padding: EdgeInsets.all(15),
               child: Row(
                 children: [
                   CircleAvatar(
-                    backgroundImage: NetworkImage(
-                      'assets/images/profile.jpg',
-                    ),
+                    backgroundImage: AssetImage('assets/images/profile.jpg'),
                   ),
                   SizedBox(width: 10),
-                  Expanded(
-                    child: Text("What's on your mind?"),
-                  ),
+                  Expanded(child: Text("What's on your mind?")),
                   Icon(Icons.image, color: Colors.green),
                 ],
               ),
             ),
           ),
-
-          // Stories
           SizedBox(
             height: 130,
             child: ListView(
               scrollDirection: Axis.horizontal,
-              children: [
-                StoryCard(
-                  name: 'Your Story',
-                  image: 'assets/images/profile.jpg',
-                ),
-                StoryCard(
-                  name: 'Maria',
-                  image: 'assets/images/story.jpg',
-                ),
-                StoryCard(
-                  name: 'John',
-                  image: 'assets/images/profile.jpg',
-                ),
-                StoryCard(
-                  name: 'Alex',
-                  image: 'assets/images/post3.jpg',
-                ),
+              children: const [
+                StoryCard(name: 'Your Story', image: 'assets/images/profile.jpg'),
+                StoryCard(name: 'Maria', image: 'assets/images/story.jpg'),
+                StoryCard(name: 'John', image: 'assets/images/profile.jpg'),
+                StoryCard(name: 'Alex', image: 'assets/images/post3.jpg'),
               ],
             ),
           ),
-
           NewsFeedCard(
-            name: 'Missy Mikaela',
-            time: 'Just now',
-            message: 'Enjoying my day! ❤️',
-            likes: '150',
-            comments: '25',
-            imageUrl: 'assets/images/post.jpg',
-            profileUrl: 'assets/images/profile.jpg',
+            userName: 'Missy Mikaela',
+            postContent: 'Enjoying my day!',
+            numOfLikes: 150,
+            date: 'Just now',
+            hasImage: true,
+            imageAsset: 'assets/images/post.jpg',
           ),
-
           NewsFeedCard(
-            name: 'Maria Santos',
-            time: '2 hours ago',
-            message: 'Beautiful view today! 🌸',
-            likes: '89',
-            comments: '15',
-            imageUrl: 'assets/images/post2.jpg',
-            profileUrl: 'assets/images/story.jpg',
+            userName: 'Maria Santos',
+            postContent: 'Beautiful view today!',
+            numOfLikes: 89,
+            date: '2 hours ago',
+            hasImage: true,
+            imageAsset: 'assets/images/post2.jpg',
           ),
-
           NewsFeedCard(
-            name: 'Missy Mikaela',
-            time: '4 hours ago',
-            message: 'Life is better with good memories!',
-            likes: '210',
-            comments: '35',
-            imageUrl: 'assets/images/post3.jpg',
-            profileUrl: 'assets/images/profile.jpg',
+            userName: 'Missy Mikaela',
+            postContent: 'Life is better with good memories!',
+            numOfLikes: 210,
+            date: '4 hours ago',
+            hasImage: true,
+            imageAsset: 'assets/images/post3.jpg',
           ),
         ],
       ),
@@ -112,7 +87,7 @@ class StoryCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         image: DecorationImage(
-          image: NetworkImage(image),
+          image: AssetImage(image),
           fit: BoxFit.cover,
         ),
       ),
@@ -138,6 +113,3 @@ class StoryCard extends StatelessWidget {
     );
   }
 }
-
-
-
